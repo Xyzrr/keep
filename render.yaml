@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: keep
+    runtime: bun
+    plan: starter
+    buildCommand: bun install --frozen-lockfile
+    startCommand: bun run db:migrate && bun run start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_PUBLIC_BASE_URL
+        sync: false
+      - key: TRIGGER_API_KEY
+        sync: false
+      - key: TRIGGER_API_URL
+        value: https://api.trigger.dev
+      - key: TRIGGER_PROJECT_REF
+        sync: false
+      - key: EMBEDDING_DIMENSIONS
+        value: "1536"
+      - key: APP_BASE_URL
+        value: https://keep.onrender.com
+      - key: PORT
+        value: "3000"
